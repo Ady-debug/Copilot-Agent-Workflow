@@ -1,0 +1,90 @@
+---
+description: "Use when creating, updating, or querying GitHub issues, labels, sub-issues, or projects. Covers issue hierarchy patterns, label conventions, and issue body structure."
+---
+
+# GitHub Workflow Conventions
+
+## Issue Hierarchy
+
+Use GitHub sub-issues to model the epic → story → task breakdown:
+
+```
+Epic (type:epic)
+├── Feature (type:feature) — sub-issue of epic
+│   ├── Story (type:story) — sub-issue of feature
+│   │   ├── Task (type:task) — sub-issue of story
+│   │   └── Task (type:task)
+│   └── Story (type:story)
+└── Feature (type:feature)
+```
+
+Not every level is required. A simple bug fix may just be a single `type:task` with no parent.
+
+## Creating Issues
+
+Every issue must have at minimum:
+
+- A clear, descriptive **title**
+- A **type label** (`type:epic`, `type:feature`, `type:story`, `type:task`, or `type:bug`)
+- A **status label** (usually `status:backlog` when first created)
+- A **priority label** (`priority:high`, `priority:medium`, or `priority:low`)
+
+The human overseer (`{{REPO_OWNER}}`) assigns `role:*` labels and changes status to `status:ready` when the issue is ready for an agent to pick up.
+
+## Issue Body Structure
+
+Use this template for issue bodies:
+
+```markdown
+## Summary
+
+{One or two sentences describing what this issue is about}
+
+## Context
+
+{Why this work is needed — link to parent epic/feature if applicable}
+
+## Acceptance Criteria
+
+- [ ] {Specific, testable criterion}
+- [ ] {Another criterion}
+
+## Technical Notes
+
+{Optional: implementation hints, constraints, relevant files}
+
+## References
+
+{Links to research, design docs, related issues}
+```
+
+For epics, replace "Acceptance Criteria" with "Scope" listing the planned sub-issues.
+
+## Sub-Issue Operations
+
+When creating a hierarchy:
+
+1. Create the parent issue first (e.g., the epic)
+2. Create child issues individually
+3. Use `sub_issue_write` with method `add` to link children to the parent
+4. Set `replace_parent: true` if moving a sub-issue to a different parent
+
+## Label Rules by Type
+
+| Type           | Required Labels   | Typical Role                   |
+| -------------- | ----------------- | ------------------------------ |
+| `type:epic`    | + priority        | `role:researcher` (creates it) |
+| `type:feature` | + priority        | `role:researcher` (creates it) |
+| `type:story`   | + priority        | `role:researcher` (creates it) |
+| `type:task`    | + priority + role | Varies by task                 |
+| `type:bug`     | + priority + role | Usually `role:builder`         |
+
+## Querying Issues
+
+When searching for your work:
+
+```
+label:role:{your-role} label:status:ready -assignee:{{REPO_OWNER}}
+```
+
+Sort by priority (the search API doesn't support label-based sorting, so filter results manually: `priority:high` first, then `priority:medium`, then `priority:low`).

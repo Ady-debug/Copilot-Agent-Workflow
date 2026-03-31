@@ -1,0 +1,39 @@
+# {{REPO_NAME}} — Project Overview
+
+> This document is maintained by the **researcher** agent. The human overseer may also edit it directly.
+
+## Description
+
+_To be filled in when the first project is set up._
+
+## Repository
+
+- **Owner**: {{REPO_OWNER}}
+- **Repo**: {{REPO_NAME}}
+- **Default branch**: {{DEFAULT_BRANCH}}
+
+## Tech Stack
+
+| Layer    | Technology | Notes |
+| -------- | ---------- | ----- |
+| Frontend | _TBD_      |       |
+| Backend  | _TBD_      |       |
+| Database | _TBD_      |       |
+| Hosting  | _TBD_      |       |
+| CI/CD    | _TBD_      |       |
+
+## Architecture Decisions
+
+_Record significant architecture decisions here as they are made._
+
+| Decision | Date | Rationale |
+| -------- | ---- | --------- |
+|          |      |           |
+
+## Constraints
+
+- _List any hard constraints (budget, timeline, compliance, browser support, etc.)_
+
+## Open Questions
+
+- _Track unresolved questions that need research or discussion._

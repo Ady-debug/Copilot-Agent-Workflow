@@ -1,0 +1,15 @@
+---
+description: "Kickoff a new work session. The researcher reviews the current backlog, summarises status, and highlights what needs attention."
+agent: "researcher"
+---
+
+Run a kickoff review of the current project state:
+
+1. Read `docs/PROJECT.md` for current project context.
+2. Search for all open issues in the `{{REPO_OWNER}}/{{REPO_NAME}}` repository.
+3. Group them by status label (`status:backlog`, `status:ready`, `status:in-progress`, `status:in-review`, `status:testing`, `status:deploy-ready`).
+4. Highlight any issues with `checkpoint:approval-needed` that are waiting on the human overseer.
+5. Identify the highest-priority items that are `status:ready` but unassigned.
+6. Present a summary with recommended next actions.
+
+Format the output as a brief status dashboard.

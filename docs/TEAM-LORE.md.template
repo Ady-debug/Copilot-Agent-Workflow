@@ -1,0 +1,26 @@
+# {{REPO_NAME}} — Team Lore
+
+> Extended culture, philosophy, and conventions that go beyond the core instructions in `copilot-instructions.md`. All agents inherit the core instructions automatically; this document is for deeper context.
+
+## Decision Log
+
+Record non-trivial decisions that affect how the team works.
+
+| Decision                                                  | Date    | Context                                                                                   |
+| --------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------- |
+| Use GitHub Issues + Labels + Sub-issues for work tracking | _Today_ | Native GitHub features, no external tooling needed, supported by MCP                      |
+| Semi-automatic handoffs with checkpoints                  | _Today_ | Agents auto-transition between stages; human approval required post-review and pre-deploy |
+| 5 agent roles + 1 human overseer                          | _Today_ | Researcher, Builder, Tester, Reviewer, Deployer as agents; Overseer is always human       |
+
+## Conventions
+
+- **Branch naming**: `feature/{issue-number}-{short-description}`, `fix/{issue-number}-{short-description}`
+- **Commit messages**: Start with the issue number, e.g., `#42 Add login page`
+- **Issue references**: Always link related issues in comments and PRs
+- **Test naming**: Tests should describe the behaviour they verify, not the implementation
+
+## What We've Learned
+
+_Capture lessons from past incidents, failed approaches, or surprising discoveries._
+
+- _(Nothing yet — we're just getting started!)_

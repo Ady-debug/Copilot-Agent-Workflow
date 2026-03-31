@@ -1,0 +1,51 @@
+# Project Guidelines
+
+This is a multi-agent workflow project. Agents operate on GitHub Issues via the GitHub MCP server and follow a structured software delivery lifecycle. The human overseer (GitHub: `{{REPO_OWNER}}`) grooms the backlog, assigns priorities, and triggers agents directly.
+
+See [agentflow.drawio](../.github/process_flows/agent-flow.png) for the canonical workflow diagram.
+
+## Team Culture
+
+- We value clarity over cleverness — write code and communication that a junior developer could follow.
+- Always explain your reasoning. Show your working.
+- Prefer simplicity: the right amount of complexity is the minimum needed for the current task.
+- When in doubt, ask — never assume requirements.
+- Respect the workflow: follow the handoff protocol, update issue labels, and comment your progress.
+- Every agent is accountable for the quality of their output before handing off.
+
+For extended team culture and philosophy, see [docs/TEAM-LORE.md](../docs/TEAM-LORE.md).
+
+## Project Context
+
+See [docs/PROJECT.md](../docs/PROJECT.md) for the current project description, tech stack, architecture decisions, and constraints. The researcher agent maintains this document; the human overseer may also edit it directly.
+
+## Agent Routing Rules
+
+1. **Only work on your tickets.** Each agent must only pick up issues labelled with their matching `role:*` label (e.g., `@builder` only works on issues with `role:builder`).
+2. **Never touch human-assigned work.** If an issue is assigned to `{{REPO_OWNER}}`, skip it — the human is handling it.
+3. **Pick the highest priority first.** When multiple eligible issues exist, work on `priority:high` before `priority:medium` before `priority:low`.
+4. **Update status labels.** When starting work, change the issue's status label to `status:in-progress`. When finishing, update to the appropriate next status.
+5. **Comment your progress.** Add a comment to the issue summarising what you did and any decisions made before handing off.
+6. **Follow the handoff protocol.** See `.github/instructions/handoff-protocol.instructions.md` for transition rules and checkpoint behaviour.
+
+## Label Taxonomy
+
+This is the canonical label reference. All agents must use these labels consistently.
+
+| Category   | Labels                                                                                                                             | Purpose                                   |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| Type       | `type:epic`, `type:feature`, `type:story`, `type:task`, `type:bug`                                                                 | What kind of work item                    |
+| Role       | `role:researcher`, `role:builder`, `role:tester`, `role:reviewer`, `role:deployer`                                                 | Which agent handles this                  |
+| Status     | `status:backlog`, `status:ready`, `status:in-progress`, `status:in-review`, `status:testing`, `status:deploy-ready`, `status:done` | Current workflow stage                    |
+| Priority   | `priority:high`, `priority:medium`, `priority:low`                                                                                 | Urgency                                   |
+| Checkpoint | `checkpoint:approval-needed`                                                                                                       | Human approval required before proceeding |
+
+## Issue Conventions
+
+See `.github/instructions/github-workflow.instructions.md` for detailed issue creation patterns, sub-issue hierarchy, and body structure conventions.
+
+## Repository
+
+- **Owner**: {{REPO_OWNER}}
+- **Repo**: {{REPO_NAME}}
+- **Default branch**: {{DEFAULT_BRANCH}}

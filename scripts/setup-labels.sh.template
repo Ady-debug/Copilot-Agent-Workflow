@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# Creates all workflow labels on the GitHub repository.
+# Usage: gh auth login && bash scripts/setup-labels.sh
+
+set -euo pipefail
+
+REPO="{{REPO_OWNER}}/{{REPO_NAME}}"
+
+labels=(
+  # Type labels (blue family)
+  "type:epic|0052CC|Epic — large initiative spanning multiple features"
+  "type:feature|1D76DB|Feature — user-facing capability"
+  "type:story|5319E7|Story — single deliverable within a feature"
+  "type:task|7057FF|Task — granular unit of work"
+  "type:bug|D73A4A|Bug — something broken that needs fixing"
+
+  # Role labels (green family)
+  "role:researcher|0E8A16|Assigned to the researcher agent"
+  "role:builder|2EA44F|Assigned to the builder agent"
+  "role:tester|A2EEEF|Assigned to the tester agent"
+  "role:reviewer|BFD4F2|Assigned to the reviewer agent"
+  "role:deployer|D4C5F9|Assigned to the deployer agent"
+
+  # Status labels (yellow/orange family)
+  "status:backlog|FBCA04|In the backlog — not yet ready"
+  "status:ready|F9D0C4|Groomed and ready to pick up"
+  "status:in-progress|FFA500|Currently being worked on"
+  "status:in-review|FF6F00|Under code review"
+  "status:testing|FFCC00|Being tested"
+  "status:deploy-ready|C2E0C6|Approved and ready for deployment"
+  "status:done|0E8A16|Completed and deployed"
+
+  # Priority labels (red family)
+  "priority:high|B60205|Urgent — do this first"
+  "priority:medium|D93F0B|Standard priority"
+  "priority:low|E4E669|Low urgency — do when capacity allows"
+
+  # Checkpoint label
+  "checkpoint:approval-needed|FF0000|Human approval required before proceeding"
+)
+
+echo "Creating labels on $REPO..."
+for entry in "${labels[@]}"; do
+  IFS='|' read -r name color description <<< "$entry"
+  echo "  → $name"
+  gh label create "$name" --repo "$REPO" --color "$color" --description "$description" --force 2>/dev/null || true
+done
+echo "Done. All labels created."
